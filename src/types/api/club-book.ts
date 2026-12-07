@@ -1,27 +1,25 @@
-import { ClubBookStatus, Genre } from "../../constants/enum"
-import { Id } from "../core"
+import { ClubBookStatus } from "../../constants/enum"
+import { DateValue, Id } from "../core"
+import { ApiBookGet } from "./book"
+import { ApiClubGet } from "./club"
 
 export interface ClubBook {
   bookId: Id
   clubId: Id
-  title: string
-  author: string
-  pages: number
-  yearPublished: number
-  genre: Genre[]
   status: ClubBookStatus
+  completedAt?: DateValue | null
 }
 
-export interface ApiGetClubBookList {
+export interface ApiClubBookGetList {
   bookId: Id
   clubId: Id
-  title: string
-  author: string
-  pages: number
-  yearPublished: number
-  genre: Genre[]
   status: ClubBookStatus
-  completedAt: Date | null
+  completedAt: DateValue | null
+  book?: ApiBookGet
+  club?: ApiClubGet
 }
 
-export type ApiGetClubBook = ApiGetClubBookList
+export type ApiClubBookGet = ApiClubBookGetList
+
+export type ApiGetClubBookList = ApiClubBookGetList
+export type ApiGetClubBook = ApiClubBookGet

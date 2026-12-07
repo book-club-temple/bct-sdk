@@ -1,22 +1,16 @@
-import { Genre } from "../../constants/enum"
-import { Id } from "../core"
+import { DateValue, Id } from "../core"
 
 export interface Book {
   title: string
   author: string
   pages: number
   yearPublished: number
-  genre: Genre[]
+  genre: string
 }
 
-export interface ApiBookGetList {
+export interface ApiBookGetList extends Book {
   id: Id
-  title: string
-  author: string
-  pages: number
-  yearPublished: number
-  genre: Genre[]
-  createdAt: Date
+  createdAt: DateValue
 }
 
 export type ApiBookGet = ApiBookGetList

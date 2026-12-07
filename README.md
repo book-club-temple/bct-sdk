@@ -1,4 +1,4 @@
-# BCT SDK (`bct-sdk`)
+# BCT SDK (`@book-club-temple/bct-sdk`)
 
 Shared TypeScript types, interfaces, and constants for **Book Club Temple (BCT)**.
 
@@ -9,28 +9,28 @@ Shared TypeScript types, interfaces, and constants for **Book Club Temple (BCT)*
 ### From GitHub
 ```bash
 # Using Yarn
-yarn add git+https://github.com/<your-username>/bct-sdk.git
+yarn add @book-club-temple/bct-sdk@github:book-club-temple/bct-sdk
 
 # Using npm
-npm install git+https://github.com/<your-username>/bct-sdk.git
+npm install git+https://github.com/book-club-temple/bct-sdk.git
 ```
 
 To pin to a specific version tag or branch:
 ```bash
-yarn add git+https://github.com/<your-username>/bct-sdk.git#v0.0.1
+yarn add @book-club-temple/bct-sdk@github:book-club-temple/bct-sdk#v0.0.1
 ```
 
 ### Local Development
 To link or install locally from a sibling repository:
 ```bash
-yarn add file:../bct-sdk
+yarn add @book-club-temple/bct-sdk@file:../bct-sdk
 ```
 
 ---
 
 ## Usage
 
-Import enums, API models, and utility types directly from `bct-sdk`:
+Import enums, API models, and utility types directly from `@book-club-temple/bct-sdk`:
 
 ```ts
 import {
@@ -38,11 +38,14 @@ import {
   Genre,
   ClubBookStatus,
   UserRole,
+  RoutePrefix,
 
   // Core Enums & Types
   Lang,
   HttpMethod,
   Id,
+  DateValue,
+  SortOrder,
   QueryParams,
   QueryParamsKeys,
 
@@ -52,7 +55,7 @@ import {
   Club,
   ApiClubGet,
   ClubBook,
-  ApiGetClubBook,
+  ApiClubBookGet,
   ClubMember,
   ApiClubMemberGet,
   Rating,
@@ -65,7 +68,7 @@ import {
   Voidable,
   VoidableProps,
   VoidableUndefined,
-} from "bct-sdk";
+} from "@book-club-temple/bct-sdk";
 ```
 
 ---
@@ -76,20 +79,26 @@ import {
 - **`Genre`** — Book genres (`Horror`, `Thriller`, `Comedy`, `Romance`, `Fantasy`, `Adventure`, `Anti-war`, `Drama`, `Action`, `Science-fiction`, `Dystopian`, `Postmodern`, `Anthology`, `Non-fiction`)
 - **`ClubBookStatus`** — Reading status within a club (`COMPLETED`, `READING`, `NOTSTARTED`)
 - **`UserRole`** — User permission roles (`ADMIN`, `CLUBLEADER`, `CLUBMEMBER`, `USER`)
+- **`RoutePrefix`** — API route prefixes (`/auth`, `/book`, `/club`, `/club-book`, `/club-member`, `/health-check`, `/rating`, `/user`, etc.)
 
 ### 2. Core Types (`src/types/core.ts`)
-- **`Id`** — `string | number`
+- **`Id`** — `string` (matches PostgreSQL `bigint` IDs)
+- **`DateValue`** — `Date | string` (covers both backend `Date` instances and JSON ISO timestamps)
+- **`SortOrder`** — `"asc" | "desc"`
 - **`Lang`** — Supported languages (`en`, `de`, `fr`, `es`)
 - **`HttpMethod`** — Standard HTTP request methods (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, etc.)
-- **`QueryParams` & `QueryParamsKeys`** — Standard query parameter keys (`language`, `limit`, `order`, `page`, `search`)
+- **`QueryParams` & `QueryParamsKeys`** — Standard query parameter keys (`language`, `limit`, `order`, `page`, `role`, `search`, `sortOrder`, `token`)
+- **Common API Contracts** — `ParamsId`, `DataId`, `ReplyMessage`, `ReplyData<T>`, `ReplyDataCount<T>`, `ApiErrorReply`, `QuerystringPagination`, `QuerystringPaginationOrdering`, `QuerystringPaginationLanguage`
 
 ### 3. API Domain Models (`src/types/api`)
+- **Auth** (`ApiLoginPost`, `ApiAuthTokens`, `ApiRequestResetPost`, `ApiResetPasswordPost`, `ApiChangePasswordPost`)
 - **Book** (`Book`, `ApiBookGetList`, `ApiBookGet`)
 - **Club** (`Club`, `ApiClubGetList`, `ApiClubGet`)
-- **ClubBook** (`ClubBook`, `ApiGetClubBookList`, `ApiGetClubBook`)
+- **ClubBook** (`ClubBook`, `ApiClubBookGetList`, `ApiClubBookGet`, plus aliases `ApiGetClubBookList`, `ApiGetClubBook`)
 - **ClubMember** (`ClubMember`, `ApiClubMemberGetList`, `ApiClubMemberGet`)
+- **Health** (`ApiHealthCheckGet`)
 - **Rating** (`Rating`, `ApiRatingGetList`, `ApiRatingGet`)
-- **User** (`User`, `ApiUserGetList`, `ApiUserGet`)
+- **User** (`User`, `ApiUserGetList`, `ApiUserGet`, `ApiUserRegisterPost`, `ApiUserPost`, `ApiClubLeaderInvitePost`, `ApiSignedLinkResponse`, `ApiRegisterWithInvite`, `ApiRegisterWithInviteQuery`, `QuerystringUserList`)
 
 ### 4. Utility Types (`src/types/utils.ts`)
 - **`PartialBy<T, K>`** — Makes specific keys `K` of `T` optional

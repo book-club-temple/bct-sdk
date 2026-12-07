@@ -1,19 +1,21 @@
-import { Id } from "../core"
+import { DateValue, Id } from "../core"
+import { ApiBookGet } from "./book"
+import { ApiClubGet } from "./club"
+import { ApiUserGet } from "./user"
 
 export interface Rating {
   userId: Id
   bookId: Id
   clubId: Id
-  score: number
+  score: string | number
 }
 
-export interface ApiRatingGetList {
+export interface ApiRatingGetList extends Rating {
   id: Id
-  userId: Id
-  bookId: Id
-  clubId: Id
-  score: number
-  createdAt: Date
+  createdAt: DateValue
+  user?: ApiUserGet
+  book?: ApiBookGet
+  club?: ApiClubGet
 }
 
 export type ApiRatingGet = ApiRatingGetList

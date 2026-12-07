@@ -1,5 +1,5 @@
 {
-  "name": "bct-sdk",
+  "name": "@book-club-temple/bct-sdk",
   "version": "0.0.1",
   "description": "Shared types for the Book Club Temple (BCT)",
   "main": "./dist/index.js",

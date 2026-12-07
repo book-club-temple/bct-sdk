@@ -1,15 +1,13 @@
-import { Id } from "../core"
+import { DateValue, Id } from "../core"
 
 export interface Club {
   name: string
-  clubEmblem?: string
+  clubEmblem?: string | null
 }
 
-export interface ApiClubGetList {
+export interface ApiClubGetList extends Club {
   id: Id
-  name: string
-  clubEmblem?: string
-  createdAt: Date
+  createdAt: DateValue
 }
 
 export type ApiClubGet = ApiClubGetList

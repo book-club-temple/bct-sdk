@@ -12,7 +12,7 @@ export enum Genre {
   DYSTOPIAN = "Dystopian",
   POSTMODERN = "Postmodern",
   ANTHOLOGY = "Anthology",
-  NONFICT = "Non-fiction",
+  NONFICTION = "Non-fiction",
 }
 
 export enum ClubBookStatus {

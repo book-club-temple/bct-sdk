@@ -92,7 +92,7 @@ import {
 
 ### 3. API Domain Models (`src/types/api`)
 - **Auth** (`ApiLoginPost`, `ApiAuthTokens`, `ApiRequestResetPost`, `ApiResetPasswordPost`, `ApiChangePasswordPost`)
-- **Book** (`Book`, `ApiBookGetList`, `ApiBookGet`)
+- **Book** (`Book`, `ApiBookGetList`, `ApiBookGet`, `ApiBookPost`, `ApiBookPatch`)
 - **Club** (`Club`, `ApiClubGetList`, `ApiClubGet`)
 - **ClubBook** (`ClubBook`, `ApiClubBookGetList`, `ApiClubBookGet`, plus aliases `ApiGetClubBookList`, `ApiGetClubBook`)
 - **ClubMember** (`ClubMember`, `ApiClubMemberGetList`, `ApiClubMemberGet`)

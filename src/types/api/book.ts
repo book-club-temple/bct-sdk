@@ -1,3 +1,4 @@
+import { Genre } from "../../constants"
 import { DateValue, Id } from "../core"
 
 export interface Book {
@@ -5,7 +6,8 @@ export interface Book {
   author: string
   pages: number
   yearPublished: number
-  genre: string
+  genre: Genre
+  addedBy?: Id | null
 }
 
 export interface ApiBookGetList extends Book {
@@ -14,3 +16,7 @@ export interface ApiBookGetList extends Book {
 }
 
 export type ApiBookGet = ApiBookGetList
+
+export type ApiBookPost = Omit<Book, "addedBy">
+
+export type ApiBookPatch = Partial<ApiBookPost>

@@ -17,6 +17,6 @@ export interface ApiBookGetList extends Book {
 
 export type ApiBookGet = ApiBookGetList
 
-export type ApiBookPost = Omit<Book, "addedBy">
+export type ApiBookPost = Book
 
 export type ApiBookPatch = Partial<ApiBookPost>

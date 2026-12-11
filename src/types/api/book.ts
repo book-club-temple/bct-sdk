@@ -8,11 +8,11 @@ export interface Book {
   yearPublished: number
   genre: Genre
   addedBy?: Id | null
+  createdAt: DateValue
 }
 
 export interface ApiBookGetList extends Book {
   id: Id
-  createdAt: DateValue
 }
 
 export type ApiBookGet = ApiBookGetList
